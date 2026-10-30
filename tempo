@@ -1,0 +1,18 @@
+const http = require('http');
+
+
+const server = http.createServer((req, res) => {
+
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    
+
+    const dataAtual = new Date().toString();
+
+    res.end(`Data e hora atuais do sistema: ${dataAtual}`);
+});
+
+
+const PORT = 3000;
+server.listen(PORT, () => {
+    console.log(`Servidor rodando em http://localhost:${PORT}`);
+});
