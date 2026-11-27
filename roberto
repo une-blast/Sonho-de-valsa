@@ -1,0 +1,21 @@
+const express = require('express')
+const app = express()
+
+app.use(express.urlencoded({ extended: true }))
+
+app.set('view engine', 'ejs')
+
+app.get('/', (request, response) => {
+response.render('index')
+})
+
+app.post('/operacao', (req, res) => {
+nome=req.body.nomezinho
+snome=req.body.sobrenome
+
+console.log(nome+" "+snome);
+res.render('index', {x: nome+" "+snome})
+})
+
+
+app.listen(8080)
