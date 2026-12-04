@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adivinhe o Número</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .mensagem {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Adivinhe o Número!</h1>
+
+        <p>O servidor escolheu um número entre 1 e 100.</p>
+
+        <form action="/adivinhar" method="POST">
+            <label for="palpite">Digite seu palpite:</label>
+            <br>
+
+            <input
+                type="number"
+                id="palpite"
+                name="palpite"
+                min="1"
+                max="100"
+                required
+                value="<%= palpite %>"
+            >
+
+            <br>
+
+            <button type="submit">Enviar palpite</button>
+        </form>
+
+        <div class="mensagem">
+            <p><%= mensagem %></p>
+        </div>
+    </div>
+</body>
+</html>
